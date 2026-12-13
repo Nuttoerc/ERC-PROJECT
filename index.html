@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in | ระบบ บริหารจัดการข้อเสนอโครงการชุมชน กองทุนพัฒนาไฟฟ้า | สำนักงาน กกพ.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/css/erc-theme.css">
+</head>
+<body class="login-bg min-h-screen flex flex-col items-center justify-center px-4 py-10">
+
+
+
+  <!-- ============================================================================================================================================ -->
+  <!-- ===================== กล่อง Login ===================== -->
+  <!-- ============================================================================================================================================ -->
+  <main class="login-card w-full max-w-md bg-white rounded-[2rem] border border-blue-100 overflow-visible">
+    <!-- แถบสีด้านบน -->
+    <div class="h-2 w-full rounded-t-[2rem] bg-gradient-to-r from-[#0B3873] via-[#1967D2] via-60% to-[#F36F21]"></div>
+
+    <div class="px-7 sm:px-9 pt-6 pb-8">
+      <!-- โลโก้ กองทุนพัฒนาไฟฟ้า + สำนักงาน กกพ. -->
+      <div class="flex justify-center">
+        <img id="loginLogo" src="https://lh3.googleusercontent.com/d/1b3M9txprVIb3mDiledozX9Vdo7qO4Ckr=w1000" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1b3M9txprVIb3mDiledozX9Vdo7qO4Ckr&sz=w1000';" alt="โลโก้กองทุนพัฒนาไฟฟ้า และ สำนักงาน กกพ." class="h-16 sm:h-[72px] w-auto object-contain" referrerpolicy="no-referrer">
+      </div>
+      <p class="mt-2 text-center text-[12px] leading-snug text-slate-500" id="loginSystemName"></p>
+
+      <h1 class="mt-4 text-center text-3xl font-extrabold text-[#0B3873] tracking-tight">Log in</h1>
+
+
+
+      <!-- ============================================================================================================================================ -->
+      <!-- ==================== ไอคอนโปรไฟล์ ตุ๊กตาบทบาท 1 ตัว + Dropdown ===== -->
+      <!-- ============================================================================================================================================ -->
+      <div class="relative mt-5 flex flex-col items-center">
+        <button type="button" id="roleAvatarBtn" aria-haspopup="listbox" aria-expanded="false"
+          class="role-avatar relative w-32 h-32 rounded-full flex items-center justify-center shadow-xl ring-8 ring-blue-50 cursor-pointer focus:outline-none focus:ring-[#38BDF8]/40">
+          <span id="roleAvatarFace" class="text-white text-5xl"><i class="fa-solid fa-user"></i></span>
+          <span class="absolute -bottom-1 -right-1 w-10 h-10 rounded-full bg-white border-2 border-blue-100 shadow flex items-center justify-center text-[#1967D2]">
+            <i class="fa-solid fa-chevron-down text-sm" id="roleChevron"></i>
+          </span>
+        </button>
+
+        <button type="button" id="roleLabelBtn" class="mt-3 px-4 py-2 rounded-full bg-[#F0F6FF] border border-blue-200 text-[#0B3873] font-prompt font-bold text-sm flex items-center gap-2 cursor-pointer hover:bg-blue-100 transition">
+          <span id="roleLabel">เลือกกลุ่มผู้ใช้งาน</span>
+          <i class="fa-solid fa-caret-down text-[#1967D2]"></i>
+        </button>
+
+
+
+      <!-- ============================================================================================================================================ -->
+      <!-- ==================== รายการบทบาท 4 กลุ่ม ==================== -->
+      <!-- ============================================================================================================================================ -->
+        <ul id="roleMenu" role="listbox"
+          class="hidden absolute top-full mt-2 z-20 w-full bg-white rounded-2xl border border-blue-100 shadow-2xl p-2 space-y-1"></ul>
+      </div>
+
+
+
+
+      <!-- ============================================================================================================================================ -->
+      <!-- ==================== ช่องกรอกตามบทบาท ==================== -->
+      <!-- ============================================================================================================================================ -->
+      <form id="loginForm" class="mt-6 space-y-3.5" novalidate>
+        <div id="fieldFund" class="hidden">
+          <label for="loginFund" class="block text-xs font-bold text-[#0B3873] mb-1">กองทุนพัฒนาไฟฟ้า</label>
+          <select id="loginFund" class="erc-input"></select>
+        </div>
+        <div id="fieldOrg" class="hidden">
+          <label for="loginOrg" class="block text-xs font-bold text-[#0B3873] mb-1">ชื่อหน่วยงานผู้ยื่นข้อเสนอ</label>
+          <input id="loginOrg" type="text" class="erc-input" placeholder="เช่น องค์การบริหารส่วนตำบลท่าสะอ้าน" autocomplete="organization">
+        </div>
+        <div id="fieldPassword" class="hidden">
+          <label for="loginPassword" class="block text-xs font-bold text-[#0B3873] mb-1" id="loginPasswordLabel">รหัสผ่าน</label>
+          <div class="relative">
+            <input id="loginPassword" type="password" class="erc-input pr-10" autocomplete="current-password">
+            <button type="button" id="togglePw" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1967D2] cursor-pointer" aria-label="แสดง/ซ่อนรหัสผ่าน"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          <p id="loginHint" class="text-[11px] text-slate-500 mt-1"></p>
+        </div>
+
+        <p id="loginError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+        <button type="submit" id="loginSubmit" disabled
+          class="w-full py-3 rounded-full bg-gradient-to-r from-[#F36F21] to-[#F59E0B] hover:from-[#E05E14] hover:to-[#D97706] text-white font-prompt font-bold text-base shadow-lg shadow-orange-500/25 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+          <i class="fa-solid fa-right-to-bracket"></i> Log in
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <p class="mt-6 text-[11px] text-slate-500 text-center" id="loginFooter"></p>
+
+  <script src="assets/js/constants.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/ui-common.js"></script>
+  <script src="assets/js/data-folder.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

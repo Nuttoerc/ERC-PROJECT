@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ภาพรวม 13 กองทุน (ผู้บริหาร) | สำนักงาน กกพ. ประจำเขต 8</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/css/erc-theme.css">
+</head>
+<!--
+  หน้า 5: ผู้บริหาร — ภาพรวม 13 กองทุน + รายงานสรุป (Read-Only)
+  ผู้ใช้: exec, region   สคริปต์: assets/js/pages/dashboard.js
+  นับเฉพาะโครงการที่ส่งข้อมูลให้สำนักงาน กกพ. แล้ว / หน้านี้ไม่มีปุ่มแก้ไขข้อมูลใด ๆ
+-->
+<body class="min-h-screen flex flex-col bg-[#F0F6FF]">
+  <div id="appHeader"></div>
+  <main id="dashboardRoot" class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6"></main>
+  <!-- หน้าต่างรายการโครงการรายกองทุน (อ่านอย่างเดียว) -->
+  <div id="dashFundModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B3873]/60 backdrop-blur-sm p-4"></div>
+
+  <div id="appFooter"></div>
+
+  <script src="assets/js/constants.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/ui-common.js"></script>
+  <script src="assets/js/data-folder.js"></script>
+  <script src="assets/js/project-view.js"></script>
+  <script src="assets/js/vendor/jszip.min.js"></script>
+  <script src="assets/js/export/templates-embedded.js"></script>
+  <script src="assets/js/export/master2570.js"></script>
+  <script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดตามสถานะโครงการ (หน่วยงานผู้ยื่นข้อเสนอ) | สำนักงาน กกพ. ประจำเขต 8</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/css/erc-theme.css">
+</head>
+<!--
+  หน้า 1: หน่วยงานผู้ยื่นข้อเสนอ — ติดตามสถานะ / แก้ไขโครงการที่ถูกตีกลับ
+  ผู้ใช้: applicant เท่านั้น   สคริปต์: assets/js/pages/applicant.js
+  ความลับ: แสดงเฉพาะสถานะงาน (WORKFLOW_STATUS) ห้ามแสดงผลพิจารณาของเขต
+-->
+<body class="min-h-screen flex flex-col bg-[#F0F6FF]">
+  <div id="appHeader"></div>
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <section id="applicantWelcome" class="erc-card p-5 flex flex-wrap items-center justify-between gap-4"></section>
+    <section id="applicantStats" class="grid grid-cols-2 lg:grid-cols-5 gap-4"></section>
+    <section class="erc-card overflow-hidden">
+      <div class="bg-gradient-to-r from-[#0B3873] to-[#1967D2] px-5 py-3.5 text-white flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-prompt font-bold text-base sm:text-lg flex items-center gap-2"><i class="fa-solid fa-list-check text-[#38BDF8]"></i>ข้อเสนอโครงการของหน่วยงาน</h2>
+        <a href="submit.html" class="px-4 py-1.5 rounded-full bg-[#F36F21] hover:bg-[#E05E14] text-white text-xs font-prompt font-bold shadow flex items-center gap-1.5"><i class="fa-solid fa-plus"></i> ยื่นข้อเสนอโครงการใหม่</a>
+      </div>
+      <div id="applicantProjects" class="p-5"></div>
+    </section>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="assets/js/constants.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/ui-common.js"></script>
+  <script src="assets/js/data-folder.js"></script>
+  <script src="assets/js/pages/applicant.js"></script>
+</body>
+</html>

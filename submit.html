@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบเสนอโครงการชุมชน กฟ. 97(3)-03 | สำนักงาน กกพ.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/css/erc-theme.css">
+</head>
+
+<!--
+  หน้า 2: แบบเสนอโครงการชุมชน แบบ กฟ. 97(3)-03
+  ผู้ใช้: หน่วยงานผู้ยื่นข้อเสนอ, เจ้าหน้าที่กองทุนฯ (กรอก/แก้ไข) | เขต, ผู้บริหาร (ดูอย่างเดียว ?view=1)
+  พารามิเตอร์ URL:  ?id=<projectId>  เปิดโครงการเดิมเพื่อแก้ไข   ?view=1  โหมดอ่านอย่างเดียว (ไปขั้นที่ 7)
+  สคริปต์หน้า: assets/js/pages/submit.js   แบบฟอร์มพิมพ์: assets/js/export/form9703.js
+-->
+
+<body class="min-h-screen flex flex-col bg-[#F0F6FF]">
+  <div id="appHeader"></div>
+
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- แถบแจ้งสถานะ (ฉบับร่าง / แก้ไขโครงการที่ถูกตีกลับ / โหมดดูอย่างเดียว) -->
+    <div id="formNotice" class="hidden mb-4 p-4 rounded-2xl border text-sm no-print"></div>
+
+    <div class="bg-white rounded-3xl shadow-xl border border-blue-100 overflow-hidden">
+      
+      <!-- =====================================================================
+           TOP BANNER & แถบขั้นตอน Wizard 1-7
+           ===================================================================== -->
+      <div class="bg-gradient-to-r from-[#0F2B5B] via-[#0B3873] to-[#1967D2] p-5 sm:p-6 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-prompt font-bold">แบบเสนอโครงการชุมชน กองทุนพัฒนาไฟฟ้า</h2>
+          <p class="text-xs text-sky-200 mt-0.5">แบบ กฟ. 97(3)-03 (ปรับปรุงครั้งที่ 3) พ.ศ. 2567 <span id="formModeLabel"></span></p>
+        </div>
+        <span class="flex flex-wrap items-center gap-1.5 bg-[#061E3E]/50 p-1.5 rounded-2xl border border-white/10">
+          <button type="button" onclick="goToWizardStep(1)" id="stepBadge1" class="step-badge px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F26522] text-white transition cursor-pointer">1. ข้อมูลพื้นที่</button>
+          <button type="button" onclick="goToWizardStep(2)" id="stepBadge2" class="step-badge px-3 py-1.5 rounded-xl text-xs font-bold text-blue-200 hover:text-white transition cursor-pointer">2. ความสอดคล้อง &amp; ที่มา</button>
+          <button type="button" onclick="goToWizardStep(3)" id="stepBadge3" class="step-badge px-3 py-1.5 rounded-xl text-xs font-bold text-blue-200 hover:text-white transition cursor-pointer">3. วัตถุประสงค์/กลุ่มเป้าหมาย</button>
+          <button type="button" onclick="goToWizardStep(4)" id="stepBadge4" class="step-badge px-3 py-1.5 rounded-xl text-xs font-bold text-blue-200 hover:text-white transition cursor-pointer">4. งบประมาณ</button>
+          <button type="button" onclick="goToWizardStep(5)" id="stepBadge5" class="step-badge px-3 py-1.5 rounded-xl text-xs font-bold text-blue-200 hover:text-white transition cursor-pointer">5. วิธีบริหาร/ผู้รับผิดชอบ</button>
+          <button type="button" onclick="goToWizardStep(6)" id="stepBadge6" class="step-badge px-3 py-1.5 rounded-xl text-xs font-bold text-blue-200 hover:text-white transition cursor-pointer">6. เอกสารแนบ</button>
+          <button type="button" onclick="goToWizardStep(7)" id="stepBadge7" class="step-badge px-3 py-1.5 rounded-xl text-xs font-bold text-blue-200 hover:text-white transition cursor-pointer">7. บันทึก/ส่งออก</button>
+          <span class="ml-auto flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnResetForm" onclick="resetSubmissionForm()" class="px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
+              <i class="fa-solid fa-eraser"></i> ล้างข้อมูล
+            </button>
+          </span>
+        </span>
+      </div>
+
+      <form id="masterSubmissionForm" novalidate class="p-5 sm:p-6 space-y-6">
+
+        <!-- =====================================================================
+             STEP 1: ข้อมูลหัวแบบฟอร์ม, ข้อ 1 ชื่อโครงการ และ ข้อ 2 พื้นที่/สถานที่ดำเนินการ
+             ===================================================================== -->
+        <div id="wizardStepPanel1" class="wizard-panel space-y-5">
+          <div class="flex items-center justify-between border-b border-blue-100 pb-2.5">
+            <h3 class="text-base font-bold text-[#0F2B5B] flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-[#1967D2] text-white text-xs flex items-center justify-center font-bold">1</span>
+              ส่วนที่ 1 : ข้อมูลกองทุนพัฒนาไฟฟ้า ชื่อโครงการชุมชน และพื้นที่ดำเนินโครงการ
+            </h3>
+            <span class="text-xs text-slate-500">จำเป็นต้องกรอกข้อมูล <span class="text-rose-600 font-bold">*</span></span>
+          </div>
+
+          <!-- ข้อมูลส่วนหัวแบบฟอร์ม กฟ. 97(3)-03 -->
+          <div class="p-4 rounded-2xl bg-[#F0F6FF] border border-blue-200 space-y-4">
+            <div class="text-xs font-bold text-[#0F2B5B] flex items-center gap-1.5">
+              <i class="fa-solid fa-building-columns text-[#F26522]"></i> ข้อมูลของกองทุนพัฒนาไฟฟ้าในพื้นที่ประกาศ
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">กองทุนพัฒนาไฟฟ้า <span class="text-rose-600">*</span></label>
+                <select id="inpFundName" required class="w-full px-3 py-2 text-sm bg-white border border-blue-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1967D2]"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">กองทุนประเภท <span class="text-rose-600">*</span></label>
+                <select id="inpFundType" required class="w-full px-3 py-2 text-sm bg-white border border-blue-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1967D2]">
+                  <option value="กองทุนขนาดใหญ่">กองทุนขนาดใหญ่</option>
+                  <option value="กองทุนขนาดกลาง">กองทุนขนาดกลาง</option>
+                  <option value="กองทุนขนาดเล็ก">กองทุนขนาดเล็ก</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">รหัสกองทุน (สำหรับเจ้าหน้าที่)</label>
+                <input type="text" id="inpFundCode" placeholder="เช่น กฟ 2401" class="w-full px-3 py-2 text-sm bg-white border border-blue-200 rounded-xl font-mono text-[#1967D2]" data-fund-only>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div class="col-span-2 md:col-span-1">
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">ชื่อหมู่บ้าน/ชุมชน <span class="text-rose-600">*</span></label>
+                <input type="text" id="inpHeaderVillage" required placeholder="เช่น บ้านท่าสะอ้าน" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">หมู่ที่ <span class="text-rose-600">*</span></label>
+                <input type="text" id="inpHeaderMoo" required placeholder="เช่น 4" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">ตำบล/แขวง <span class="text-rose-600">*</span></label>
+                <input type="text" id="inpHeaderTambon" required placeholder="เช่น ท่าสะอ้าน" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">เทศบาล</label>
+                <input type="text" id="inpHeaderMunicipality" placeholder="เช่น เทศบาลตำบลท่าสะอ้าน" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">อำเภอ/เขต <span class="text-rose-600">*</span></label>
+                <input type="text" id="inpHeaderAmphoe" required placeholder="เช่น บางปะกง" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">จังหวัด <span class="text-rose-600">*</span></label>
+                <input type="text" id="inpHeaderProvince" required placeholder="เช่น ฉะเชิงเทรา" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+              </div>
+              <div>
+                <label for="inpFiscalYear" class="block text-xs font-bold text-[#0F2B5B] mb-1">ปีงบประมาณ <span class="text-rose-600">*</span></label>
+                <select id="inpFiscalYear" required onchange="this.classList.toggle('text-slate-400', !this.value)" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl text-slate-400 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1967D2]">
+                  <option value="" disabled selected>— เลือกปีงบประมาณ —</option>
+                  <option value="2571" class="text-slate-800">2571</option>
+                  <option value="2572" class="text-slate-800">2572</option>
+                  <option value="2573" class="text-slate-800">2573</option>
+                  <option value="2574" class="text-slate-800">2574</option>
+                  <option value="2575" class="text-slate-800">2575</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">รหัสหมู่บ้านของกรมการปกครอง</label>
+                <input type="text" id="inpDopaCode" placeholder="(ถ้ามี)" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl font-mono">
+              </div>
+            </div>
+          </div>
+
+          <!-- ข้อ 1. ชื่อโครงการชุมชน -->
+          <div>
+            <label class="block text-xs font-bold text-[#0F2B5B] mb-1">1. ชื่อโครงการชุมชน <span class="text-rose-600">*</span></label>
+            <input type="text" id="inpProjectTitle" required placeholder="โครงการ + ประเภทโครงการ + รายละเอียด + สถานที่ (หมู่บ้าน/ตำบล)" class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1967D2]">
+          </div>
+
+          <!-- ข้อ 1.1 หมวดหมู่โครงการ -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-[#0F2B5B] mb-1">1.1 หมวดหมู่โครงการ <span class="text-rose-600">*</span></label>
+              <select id="inpProjectCategory" required class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1967D2]"></select>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-[#0F2B5B] cursor-pointer p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+              <input type="checkbox" id="chkOutsideArea" class="accent-[#F26522] w-4 h-4">
+              <span>ดำเนินโครงการนอกพื้นที่ประกาศ</span>
+            </label>
+          </div>
+
+          <!-- ข้อ 2. พื้นที่/สถานที่ดำเนินการ และพิกัดแผนที่ -->
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-[#0F2B5B] border-b border-blue-100 pb-2">2. พื้นที่/สถานที่ดำเนินการ และพิกัดแผนที่ <span class="text-rose-600">*</span></label>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+              <div class="space-y-3">
+                <div>
+                  <input type="text" id="inpPlaceName" required placeholder="เช่น วัด โรงเรียน ศาลาอเนกประสงค์ แปลงทดลอง ฯลฯ" class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1967D2]">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-[#0F2B5B] mb-1">หมู่บ้าน-ชุมชน / หมู่ที่ <span class="text-rose-600">*</span></label>
+                    <input type="text" id="inpPlaceMoo" required placeholder="เช่น บ้านท่าสะอ้าน หมู่ที่ 4" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-[#0F2B5B] mb-1">ตำบล/แขวง <span class="text-rose-600">*</span></label>
+                    <input type="text" id="inpPlaceTambon" required placeholder="เช่น ท่าสะอ้าน" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-[#0F2B5B] mb-1">อำเภอ/เขต <span class="text-rose-600">*</span></label>
+                    <input type="text" id="inpPlaceAmphoe" required placeholder="เช่น บางปะกง" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-[#0F2B5B] mb-1">จังหวัด <span class="text-rose-600">*</span></label>
+                    <input type="text" id="inpPlaceProvince" required placeholder="เช่น ฉะเชิงเทรา" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-[#0F2B5B] mb-1">พิกัดสถานที่ Google Map (Latitude, Longitude)</label>
+                  <input type="text" id="inpCoordinates" onchange="onCoordinateInput()" onpaste="setTimeout(onCoordinateInput, 0)" placeholder="เช่น 13.541820, 100.992450 หรือวางลิงก์ Google Maps" class="w-full px-3.5 py-2 text-sm bg-[#F0F6FF] border border-blue-200 rounded-xl font-mono font-bold text-[#0F2B5B]">
+                </div>
+
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+                  <i class="fa-solid fa-triangle-exclamation text-[#F26522] mr-1"></i>
+                  <strong>ห้ามดำเนินการบนที่ดินส่วนบุคคล หรือพื้นที่สงวนหวงห้ามของทางราชการ เว้นแต่ได้รับอนุญาตและมีสัญญาให้ใช้ประโยชน์ได้ตลอดอายุโครงการอย่างถูกต้องตามกฎหมาย</strong>
+                </div>
+              </div>
+
+              <!-- แผนที่ Google Maps จริง -->
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[11px] text-[#1967D2] font-semibold"><i class="fa-solid fa-map-location-dot mr-1"></i>แผนที่ Google Maps (แสดงตามพิกัด หรือชื่อสถานที่)</span>
+                  <div class="flex gap-1.5 text-[11px]">
+                    <button type="button" onclick="setMapCoordinate('13.541820, 100.992450')" class="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-[#0F2B5B] font-semibold cursor-pointer">📍 ฉะเชิงเทรา</button>
+                    <button type="button" onclick="setMapCoordinate('13.361143, 100.984673')" class="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-[#0F2B5B] font-semibold cursor-pointer">📍 ชลบุรี</button>
+                    <button type="button" onclick="setMapCoordinate('12.681420, 101.148910')" class="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-[#0F2B5B] font-semibold cursor-pointer">📍 ระยอง</button>
+                  </div>
+                </div>
+                <div id="interactiveMapCanvas" class="h-72 w-full rounded-2xl overflow-hidden border-2 border-[#1967D2] bg-slate-100 relative shadow-inner">
+                  <iframe id="gmapFrame" title="แผนที่ Google Maps" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                  <div id="gmapEmpty" class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs text-slate-500 bg-slate-50 text-center px-6">
+                    <i class="fa-solid fa-map-location-dot text-3xl text-slate-300"></i>
+                    กรอกชื่อสถานที่/ตำบล/อำเภอ/จังหวัด หรือวางพิกัด แผนที่จะแสดงตรงนี้
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <button type="button" onclick="openGoogleMapsPicker()" class="px-3 py-1.5 rounded-full bg-[#1967D2] hover:bg-[#0B3873] text-white font-bold cursor-pointer"><i class="fa-solid fa-up-right-from-square mr-1"></i>เปิด Google Maps เพื่อเลือกพิกัด</button>
+                  <button type="button" onclick="useMyLocation()" class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer"><i class="fa-solid fa-location-crosshairs mr-1"></i>ใช้ตำแหน่งปัจจุบัน</button>
+                  <span class="ml-auto font-mono text-[#0F2B5B] font-bold" id="wizardMapCoordLabel"></span>
+                </div>
+                <div class="text-[11px] leading-relaxed text-slate-600 bg-blue-50 border border-blue-100 rounded-xl px-3 py-2">
+                  <b>วิธีหาพิกัด:</b> กด "เปิด Google Maps" → คลิกขวาตรงที่ตั้งโครงการ → คลิกตัวเลขพิกัดบรรทัดแรก (ระบบคัดลอกให้) → กลับมาวางในช่อง "พิกัดสถานที่"
+                  <br>วางลิงก์ Google Maps ทั้งลิงก์ก็ได้ ระบบจะแยกพิกัดให้อัตโนมัติ
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 flex justify-end border-t border-blue-100">
+            <button type="button" onclick="goToWizardStep(2)" class="px-5 py-2.5 rounded-full bg-[#1967D2] hover:bg-[#0F2B5B] text-white font-prompt font-bold text-xs sm:text-sm shadow flex items-center gap-2 cursor-pointer">
+              <span>ถัดไป: ข้อ 3 ความสอดคล้อง</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- =====================================================================
+             STEP 2: ข้อ 3 ความสอดคล้อง และ ข้อ 4 ที่มาของโครงการ
+             ===================================================================== -->
+        <div id="wizardStepPanel2" class="wizard-panel hidden space-y-5">
+          <div class="flex items-center justify-between border-b border-blue-100 pb-2.5">
+            <h3 class="text-base font-bold text-[#0F2B5B] flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-[#1967D2] text-white text-xs flex items-center justify-center font-bold">2</span>
+              ส่วนที่ 2: ความสอดคล้องตามกรอบแผนงาน/ผลกระทบและที่มาของโครงการ
+            </h3>
+          </div>
+
+          <!-- ข้อ 3. ความสอดคล้อง -->
+          <div class="space-y-3">
+            <label class="block text-sm font-bold text-[#0F2B5B]">3. ความสอดคล้อง</label>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50">
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-2">3.1 สอดคล้องกับกรอบการจัดสรรเงินกองทุนพัฒนาไฟฟ้าในแผนงานด้านใด (เลือกเพียงด้านเดียว) <span class="text-rose-600">*</span></label>
+                <div class="space-y-2 text-xs">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="inpFrameworkPlan" value="แผนงานด้านสาธารณสุข" required class="accent-[#1967D2]"> <span>แผนงานด้านสาธารณสุข</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="inpFrameworkPlan" value="แผนงานด้านการศึกษา" class="accent-[#1967D2]"> <span>แผนงานด้านการศึกษา</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="inpFrameworkPlan" value="แผนงานด้านเศรษฐกิจชุมชน" class="accent-[#1967D2]"> <span>แผนงานด้านเศรษฐกิจชุมชน</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="inpFrameworkPlan" value="แผนงานด้านสิ่งแวดล้อม" class="accent-[#1967D2]"> <span>แผนงานด้านสิ่งแวดล้อม</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="inpFrameworkPlan" value="แผนงานด้านสาธารณูปโภค" class="accent-[#1967D2]"> <span>แผนงานด้านสาธารณูปโภค</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="inpFrameworkPlan" value="แผนงานด้านพลังงานชุมชน" class="accent-[#1967D2]"> <span>แผนงานด้านพลังงานชุมชน</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="inpFrameworkPlan" value="แผนงานด้านอื่น ๆ ที่เป็นประโยชน์ต่อการพัฒนาชุมชน" class="accent-[#1967D2]"> <span>แผนงานด้านอื่น ๆ ที่เป็นประโยชน์ต่อการพัฒนาชุมชน</span></label>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50">
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-2">3.2 สอดคล้องกับผลการประเมินผลกระทบจากการดำเนินงานโรงไฟฟ้าในหมวดใด (เลือกเพียงด้านเดียว) <span class="text-rose-600">*</span></label>
+                <div class="space-y-2.5 text-xs">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="inpImpactDimension" value="ผลกระทบด้านเศรษฐกิจท้องถิ่น" required class="accent-[#1967D2]"> <span>ผลกระทบด้านเศรษฐกิจท้องถิ่น</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="inpImpactDimension" value="ผลกระทบด้านสังคม" class="accent-[#1967D2]"> <span>ผลกระทบด้านสังคม</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="inpImpactDimension" value="ผลกระทบด้านสิ่งแวดล้อมและระบบนิเวศ" class="accent-[#1967D2]"> <span>ผลกระทบด้านสิ่งแวดล้อมและระบบนิเวศ</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="inpImpactDimension" value="ผลกระทบด้านสุขภาพ" class="accent-[#1967D2]"> <span>ผลกระทบด้านสุขภาพ</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ข้อ 4. ที่มาของโครงการ -->
+          <div>
+            <label for="inpOrigin" class="block text-xs font-bold text-[#0F2B5B] mb-1">4. ที่มาของโครงการ <span class="text-rose-600">*</span></label>
+            <textarea id="inpOrigin" rows="15" required placeholder="อธิบายถึงสภาพปัญหา ความสำคัญและความจำเป็นในการดำเนินโครงการ รวมถึงข้อจำกัดด้านงบประมาณที่ต้องขอรับการสนับสนุนจากกองทุนพัฒนาไฟฟ้า..." class="w-full min-h-[420px] px-3.5 py-2.5 text-sm leading-relaxed bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1967D2] resize-y"></textarea>
+          </div> 
+
+          <div class="pt-4 flex justify-between border-t border-blue-100">
+            <button type="button" onclick="goToWizardStep(1)" class="px-4 py-2.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#0F2B5B] font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-arrow-left"></i> ย้อนกลับ (Step 1)
+            </button>
+            <button type="button" onclick="goToWizardStep(3)" class="px-5 py-2.5 rounded-full bg-[#1967D2] hover:bg-[#0F2B5B] text-white font-prompt font-bold text-xs sm:text-sm shadow flex items-center gap-2 cursor-pointer">
+              <span>ถัดไป: ข้อ 5 วัตถุประสงค์</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- =====================================================================
+             STEP 3: ข้อ 5 - 8 วัตถุประสงค์ ประโยชน์ กลุ่มเป้าหมาย ระยะเวลา
+             ===================================================================== -->
+        <div id="wizardStepPanel3" class="wizard-panel hidden space-y-5">
+          <div class="flex items-center justify-between border-b border-blue-100 pb-2.5">
+            <h3 class="text-base font-bold text-[#0F2B5B] flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-[#1967D2] text-white text-xs flex items-center justify-center font-bold">3</span>
+              ส่วนที่ 3: วัตถุประสงค์ ประโยชน์ที่จะได้รับ กลุ่มเป้าหมาย และระยะเวลาดำเนินโครงการ
+            </h3>
+          </div>
+
+          <!-- ข้อ 5. วัตถุประสงค์ของโครงการ -->
+          <div class="p-4 rounded-2xl bg-[#F0F6FF] border border-blue-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-[#0F2B5B]">5. วัตถุประสงค์ของโครงการ (โครงการนี้จะช่วยแก้ไขปัญหา หรือสนองตอบความต้องการของประชาชนในเรื่องอะไร) <span class="text-rose-600">*</span></label>
+              <button type="button" onclick="addObjectiveRow()" class="px-3 py-1 rounded-full bg-[#0F2B5B] hover:bg-[#1967D2] text-white text-xs font-bold cursor-pointer">+ เพิ่มข้อ</button>
+            </div>
+            <div id="objectivesContainer" class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-[#0F2B5B] w-6">1)</span>
+                <input type="text" class="obj-input flex-1 px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl" required placeholder="เพื่อ...">
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-[#0F2B5B] w-6">2)</span>
+                <input type="text" class="obj-input flex-1 px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl" placeholder="เพื่อ...">
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-[#0F2B5B] w-6">3)</span>
+                <input type="text" class="obj-input flex-1 px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl" placeholder="เพื่อ...">
+              </div>
+            </div>
+          </div>
+
+          <!-- ข้อ 6. ประโยชน์ที่คาดว่าจะได้รับและวิธีการวัดผล -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-[#0F2B5B]">6. ประโยชน์ที่คาดว่าจะได้รับและวิธีการวัดผล (ตัวชี้วัด) <span class="text-rose-600">*</span></label>
+              <button type="button" onclick="addBenefitKpiRow()" class="px-3 py-1 rounded-full bg-[#0F2B5B] hover:bg-[#1967D2] text-white text-xs font-bold cursor-pointer">+ เพิ่มแถว</button>
+            </div>
+            <div class="border border-blue-200 rounded-2xl overflow-hidden">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-[#F0F6FF] text-[#0F2B5B] font-bold border-b border-blue-200">
+                  <tr>
+                    <th class="py-2 px-3 w-12 text-center">ข้อ</th>
+                    <th class="py-2 px-3">ประโยชน์ที่คาดว่าจะได้รับ</th>
+                    <th class="py-2 px-3">การวัดผล (ตัวชี้วัด)</th>
+                    <th class="py-2 px-3 w-12 text-center">ลบ</th>
+                  </tr>
+                </thead>
+                <tbody id="benefitKpiTableBody" class="divide-y divide-blue-50 bg-white">
+                  <tr>
+                    <td class="p-2 text-center font-bold">1</td>
+                    <td class="p-2"><input type="text" class="ben-text w-full px-2.5 py-1.5 border border-slate-200 rounded-lg" required placeholder="ระบุประโยชน์ที่ประชาชนได้รับ..."></td>
+                    <td class="p-2"><input type="text" class="kpi-text w-full px-2.5 py-1.5 border border-slate-200 rounded-lg" required placeholder="ระบุตัวชี้วัดเชิงปริมาณ/คุณภาพ..."></td>
+                    <td class="p-2 text-center"><button type="button" onclick="removeTableRow(this)" class="text-rose-500 hover:text-rose-700 cursor-pointer"><i class="fa-solid fa-trash"></i></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ข้อ 7. กลุ่มเป้าหมายโครงการ -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-[#0F2B5B]">7. กลุ่มเป้าหมายโครงการ <span class="text-rose-600">*</span></label>
+              <button type="button" onclick="addTargetGroupRow()" class="px-3 py-1 rounded-full bg-[#0F2B5B] hover:bg-[#1967D2] text-white text-xs font-bold cursor-pointer">+ เพิ่มกลุ่มเป้าหมาย</button>
+            </div>
+            <div class="border border-blue-200 rounded-2xl overflow-hidden">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-[#F0F6FF] text-[#0F2B5B] font-bold border-b border-blue-200">
+                  <tr>
+                    <th class="py-2 px-3">ผู้ที่ได้รับประโยชน์ (เช่น เยาวชน เกษตรกร แม่บ้าน ประชาชนในพื้นที่)</th>
+                    <th class="py-2 px-3 w-44 text-right">จำนวน (คน)</th>
+                    <th class="py-2 px-3 w-12 text-center">ลบ</th>
+                  </tr>
+                </thead>
+                <tbody id="targetGroupTableBody" class="divide-y divide-blue-50 bg-white">
+                  <tr>
+                    <td class="p-2"><input type="text" class="tg-name w-full px-2.5 py-1.5 border border-slate-200 rounded-lg" required placeholder="เช่น ประชาชนในพื้นที่หมู่ที่ 4"></td>
+                    <td class="p-2"><input type="number" min="1" class="tg-count w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-right font-bold" required placeholder="0" oninput="updateTargetGroupTotal()"></td>
+                    <td class="p-2 text-center"><button type="button" onclick="removeTableRow(this, updateTargetGroupTotal)" class="text-rose-500 hover:text-rose-700 cursor-pointer"><i class="fa-solid fa-trash"></i></button></td>
+                  </tr>
+                </tbody>
+                <tfoot class="bg-[#F0F6FF] font-bold text-[#0F2B5B]">
+                  <tr>
+                    <td class="py-2 px-3 text-right">รวมผู้ได้รับประโยชน์ทั้งสิ้น:</td>
+                    <td id="targetGroupTotalDisplay" class="py-2 px-3 text-right text-[#F26522]">0 คน</td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- ข้อ 8. ระยะเวลาดำเนินการ -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <label class="block text-xs font-bold text-[#0F2B5B]">8. ระยะเวลาดำเนินการ <span class="text-rose-600">*</span></label>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <span class="block text-xs text-slate-600 mb-1">ตั้งแต่วันที่ (วัน / เดือน / พ.ศ.)</span>
+                <div class="grid grid-cols-[1fr_1.5fr_1.1fr_auto] gap-2">
+                  <select id="inpStartDay" required data-label="วันเริ่มต้นโครงการ (วัน)" class="date-sel px-2 py-2 text-sm bg-white border border-slate-300 rounded-xl text-center cursor-pointer"></select>
+                  <select id="inpStartMonth" required data-label="วันเริ่มต้นโครงการ (เดือน)" class="date-sel px-2 py-2 text-sm bg-white border border-slate-300 rounded-xl text-center cursor-pointer"></select>
+                  <select id="inpStartYear" required data-label="วันเริ่มต้นโครงการ (พ.ศ.)" class="date-sel px-2 py-2 text-sm bg-white border border-slate-300 rounded-xl text-center cursor-pointer"></select>
+                  <button type="button" onclick="openDatePicker('Start')" title="เลือกจากปฏิทิน" class="relative px-3 rounded-xl bg-[#F0F6FF] border border-blue-200 text-[#1967D2] hover:bg-blue-100 cursor-pointer">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <input type="date" id="pickStartDate" tabindex="-1" aria-hidden="true" onchange="onDatePicked('Start', this.value)" class="absolute inset-0 opacity-0 pointer-events-none">
+                  </button>
+                </div>
+              </div>
+              <div>
+                <span class="block text-xs text-slate-600 mb-1">ถึงวันที่ (วัน / เดือน / พ.ศ.)</span>
+                <div class="grid grid-cols-[1fr_1.5fr_1.1fr_auto] gap-2">
+                  <select id="inpEndDay" required data-label="วันสิ้นสุดโครงการ (วัน)" class="date-sel px-2 py-2 text-sm bg-white border border-slate-300 rounded-xl text-center cursor-pointer"></select>
+                  <select id="inpEndMonth" required data-label="วันสิ้นสุดโครงการ (เดือน)" class="date-sel px-2 py-2 text-sm bg-white border border-slate-300 rounded-xl text-center cursor-pointer"></select>
+                  <select id="inpEndYear" required data-label="วันสิ้นสุดโครงการ (พ.ศ.)" class="date-sel px-2 py-2 text-sm bg-white border border-slate-300 rounded-xl text-center cursor-pointer"></select>
+                  <button type="button" onclick="openDatePicker('End')" title="เลือกจากปฏิทิน" class="relative px-3 rounded-xl bg-[#F0F6FF] border border-blue-200 text-[#1967D2] hover:bg-blue-100 cursor-pointer">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <input type="date" id="pickEndDate" tabindex="-1" aria-hidden="true" onchange="onDatePicked('End', this.value)" class="absolute inset-0 opacity-0 pointer-events-none">
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-bold text-[#0F2B5B]">
+              <span>รวมระยะเวลาดำเนินการทั้งสิ้น:</span>
+              <input type="number" id="inpDurYears" min="0" value="0" class="w-16 px-2 py-1.5 bg-white border border-slate-300 rounded-lg text-center"> <span>ปี</span>
+              <input type="number" id="inpDurMonths" min="0" value="0" class="w-16 px-2 py-1.5 bg-white border border-slate-300 rounded-lg text-center"> <span>เดือน</span>
+              <input type="number" id="inpDurDays" min="0" value="0" class="w-16 px-2 py-1.5 bg-white border border-slate-300 rounded-lg text-center"> <span>วัน</span>
+              <span class="text-[11px] font-normal text-slate-500">(คำนวณอัตโนมัติเมื่อเลือกวันเริ่มต้นและวันสิ้นสุด)</span>
+            </div>
+          </div>
+
+          <div class="pt-4 flex justify-between border-t border-blue-100">
+            <button type="button" onclick="goToWizardStep(2)" class="px-4 py-2.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#0F2B5B] font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-arrow-left"></i> ย้อนกลับ (Step 2)
+            </button>
+            <button type="button" onclick="goToWizardStep(4)" class="px-5 py-2.5 rounded-full bg-[#1967D2] hover:bg-[#0F2B5B] text-white font-prompt font-bold text-xs sm:text-sm shadow flex items-center gap-2 cursor-pointer">
+              <span>ถัดไป: ข้อ 9 งบประมาณ</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- =====================================================================
+             STEP 4: ข้อ 9 - 10 งบประมาณและรายละเอียดงบประมาณ
+             ===================================================================== -->
+        <div id="wizardStepPanel4" class="wizard-panel hidden space-y-5">
+          <div class="flex items-center justify-between border-b border-blue-100 pb-2.5">
+            <h3 class="text-base font-bold text-[#0F2B5B] flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-[#1967D2] text-white text-xs flex items-center justify-center font-bold">4</span>
+              ส่วนที่ 4: งบประมาณและรายละเอียดค่าใช้จ่าย
+            </h3>
+          </div>
+
+          <!-- ข้อ 9. งบประมาณที่ใช้ในการดำเนินงาน -->
+          <div class="p-4 rounded-2xl bg-[#F0F6FF] border border-blue-200 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[#0F2B5B]">9. งบประมาณที่ใช้ในการดำเนินงาน</span>
+              <div class="bg-white px-4 py-1.5 rounded-xl border border-blue-200">
+                <span class="text-xs text-slate-600 mr-2">รวมงบประมาณทั้งสิ้น:</span>
+                <span id="dispTotalProjectBudget" class="text-lg font-extrabold text-[#F26522] font-prompt">0 บาท</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">9.1 เงินงบประมาณประจำปีที่ขอรับการสนับสนุนจากกองทุนพัฒนาไฟฟ้า (บาท) <span class="text-rose-600">*</span></label>
+                <input type="number" id="inpBudgetFund" required min="1" step="0.01" placeholder="0.00" oninput="recalculateAllBudgets()" class="w-full px-3.5 py-2.5 text-base font-prompt font-extrabold text-[#0F2B5B] bg-white border border-blue-300 rounded-xl">
+              </div>
+
+              <div class="space-y-2">
+                <label class="block text-xs font-bold text-[#0F2B5B]">เงินงบประมาณสนับสนุนจากแหล่งอื่นๆ ได้แก่ (ถ้ามี)</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <input type="text" id="inpOtherSrc1" placeholder="1) ชื่อแหล่งเงิน..." class="col-span-2 px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
+                  <input type="number" id="inpOtherAmt1" min="0" value="0" oninput="recalculateAllBudgets()" placeholder="บาท" class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg text-right font-bold">
+                  
+                  <input type="text" id="inpOtherSrc2" placeholder="2) ชื่อแหล่งเงิน..." class="col-span-2 px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
+                  <input type="number" id="inpOtherAmt2" min="0" value="0" oninput="recalculateAllBudgets()" placeholder="บาท" class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg text-right font-bold">
+                  
+                  <input type="text" id="inpOtherSrc3" placeholder="3) ชื่อแหล่งเงิน..." class="col-span-2 px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
+                  <input type="number" id="inpOtherAmt3" min="0" value="0" oninput="recalculateAllBudgets()" placeholder="บาท" class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg text-right font-bold">
+                </div>
+              </div>
+            </div>
+
+            <!-- 9.2 โครงการต่อเนื่อง 3 ปี (Optional Toggle) -->
+            <div class="pt-2 border-t border-blue-200">
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-[#0F2B5B] cursor-pointer">
+                <input type="checkbox" id="chkThreeYearPlan" onchange="toggleThreeYearTable()" class="accent-[#F26522] w-4 h-4">
+                <span>9.2 กรณีเป็นโครงการชุมชนที่มีแผนการดำเนินโครงการ 3 ปี (คลิกเพื่อกรอกตารางแผน 3 ปี)</span>
+              </label>
+              <div id="threeYearPlanContainer" class="hidden mt-3 overflow-x-auto">
+                <table class="w-full text-xs bg-white border border-blue-200 rounded-xl overflow-hidden">
+                  <thead class="bg-[#0F2B5B] text-white">
+                    <tr>
+                      <th class="p-2 text-left">รายการ</th>
+                      <th class="p-2 w-28 text-right">พ.ศ. <input type="text" id="yr3_1" value="2571" class="w-12 bg-white/20 text-white text-center rounded"></th>
+                      <th class="p-2 w-28 text-right">พ.ศ. <input type="text" id="yr3_2" value="2572" class="w-12 bg-white/20 text-white text-center rounded"></th>
+                      <th class="p-2 w-28 text-right">พ.ศ. <input type="text" id="yr3_3" value="2573" class="w-12 bg-white/20 text-white text-center rounded"></th>
+                      <th class="p-2 text-left">รายละเอียด</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr>
+                      <td class="p-1.5"><input type="text" class="y3-item w-full px-2 py-1 border rounded" placeholder="1) ..."></td>
+                      <td class="p-1.5"><input type="number" class="y3-a1 w-full px-2 py-1 border rounded text-right" value="0"></td>
+                      <td class="p-1.5"><input type="number" class="y3-a2 w-full px-2 py-1 border rounded text-right" value="0"></td>
+                      <td class="p-1.5"><input type="number" class="y3-a3 w-full px-2 py-1 border rounded text-right" value="0"></td>
+                      <td class="p-1.5"><input type="text" class="y3-desc w-full px-2 py-1 border rounded" placeholder="รายละเอียด..."></td>
+                    </tr>
+                    <tr>
+                      <td class="p-1.5"><input type="text" class="y3-item w-full px-2 py-1 border rounded" placeholder="2) ..."></td>
+                      <td class="p-1.5"><input type="number" class="y3-a1 w-full px-2 py-1 border rounded text-right" value="0"></td>
+                      <td class="p-1.5"><input type="number" class="y3-a2 w-full px-2 py-1 border rounded text-right" value="0"></td>
+                      <td class="p-1.5"><input type="number" class="y3-a3 w-full px-2 py-1 border rounded text-right" value="0"></td>
+                      <td class="p-1.5"><input type="text" class="y3-desc w-full px-2 py-1 border rounded" placeholder="รายละเอียด..."></td>
+                    </tr>
+                    <tr>
+                      <td class="p-1.5"><input type="text" class="y3-item w-full px-2 py-1 border rounded" placeholder="3) ..."></td>
+                      <td class="p-1.5"><input type="number" class="y3-a1 w-full px-2 py-1 border rounded text-right" value="0"></td>
+                      <td class="p-1.5"><input type="number" class="y3-a2 w-full px-2 py-1 border rounded text-right" value="0"></td>
+                      <td class="p-1.5"><input type="number" class="y3-a3 w-full px-2 py-1 border rounded text-right" value="0"></td>
+                      <td class="p-1.5"><input type="text" class="y3-desc w-full px-2 py-1 border rounded" placeholder="รายละเอียด..."></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ลักษณะการดำเนินงาน (Master คอลัมน์ P "10.1") -->
+          <div>
+            <label class="block text-xs font-bold text-[#0F2B5B] mb-1">ลักษณะการดำเนินงานโดยสังเขป <span class="font-normal text-slate-500">(ใช้ในไฟล์ Master ข้อ 10.1 เช่น ก่อสร้างอาคาร ขนาด 1 ชั้น กว้าง 4 เมตร ยาว 6 เมตร)</span></label>
+            <textarea id="inpOperationSummary" rows="2" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1967D2]" placeholder="อธิบายลักษณะงานโดยย่อ..."></textarea>
+          </div>
+
+          <!-- ข้อ 10. รายละเอียดงบประมาณที่ขอรับการสนับสนุนจากกองทุนพัฒนาไฟฟ้า -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <label class="text-sm font-bold text-[#0F2B5B]">10. รายละเอียดงบประมาณที่ขอรับการสนับสนุนจากกองทุนพัฒนาไฟฟ้า</label>
+                <p class="text-[11px] text-slate-500">เลือกหมวดหมู่ค่าใช้จ่ายให้ตรงตามแบบ กฟ. 97(3)-03 (งบดำเนินงาน / งบลงทุน / งบอื่นๆ)</p>
+              </div>
+              <button type="button" onclick="addBudgetItemRow()" class="px-3.5 py-1.5 rounded-full bg-[#0F2B5B] hover:bg-[#1967D2] text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-plus"></i> เพิ่มรายการค่าใช้จ่าย
+              </button>
+            </div>
+
+            <div class="border border-blue-200 rounded-2xl overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-[#0F2B5B] text-white font-bold">
+                  <tr>
+                    <th class="py-2.5 px-3 w-56">หมวดงบประมาณ (ข้อ 10)</th>
+                    <th class="py-2.5 px-3">รายการ (ระบุรายละเอียด/ขนาด/ปริมาณงาน)</th>
+                    <th class="py-2.5 px-3 w-36">จำนวน (หน่วย)</th>
+                    <th class="py-2.5 px-3 w-36 text-right">บาทต่อหน่วย</th>
+                    <th class="py-2.5 px-3 w-36 text-right">รวมจำนวนเงิน (บาท)</th>
+                    <th class="py-2.5 px-3 w-12 text-center">ลบ</th>
+                  </tr>
+                </thead>
+                <tbody id="budgetDetailTableBody" class="divide-y divide-blue-100 bg-white">
+                  <!-- Populated dynamically -->
+                </tbody>
+                <tfoot class="bg-[#F0F6FF] font-bold border-t border-blue-200">
+                  <tr>
+                    <td colspan="4" class="py-2.5 px-3 text-right text-[#0F2B5B]">รวมจำนวนเงินที่ขอรับการสนับสนุนจากกองทุนพัฒนาไฟฟ้าทั้งสิ้น (ข้อ 10):</td>
+                    <td id="budgetDetailTotalDisplay" class="py-2.5 px-3 text-right font-prompt text-base text-[#1967D2]">0.00</td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <!-- แถบแจ้งเตือนความถูกต้องของงบประมาณ -->
+            <div id="budgetValidationAlert" class="p-3 rounded-xl border flex items-center justify-between text-xs font-bold"></div>
+
+            <!-- หมายเหตุตามแบบฟอร์ม -->
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
+              <div><strong>หมายเหตุตามแบบ กฟ. 97(3)-03:</strong></div>
+              <div>1. กรณีค่าครุภัณฑ์ ให้จัดทำแบบรายการประมาณราคาและคุณลักษณะแนบท้าย / กรณีสิ่งก่อสร้าง ให้จัดทำ ปร.4-ปร.6 แบบแปลน แผนผัง และห้ามก่อสร้างบนที่ดินส่วนบุคคล</div>
+              <div>2. ไม่ให้ตั้งงบประมาณเพื่อเป็นค่าดำเนินงานหรือที่เรียกชื่ออย่างอื่นของหน่วยงานหรือองค์กร</div>
+              <div>3. ไม่ให้ตั้งงบประมาณเพื่อเป็นค่าตอบแทนกรรมการในกระบวนการซื้อจ้าง</div>
+            </div>
+          </div>
+
+          <div class="pt-4 flex justify-between border-t border-blue-100">
+            <button type="button" onclick="goToWizardStep(3)" class="px-4 py-2.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#0F2B5B] font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-arrow-left"></i> ย้อนกลับ (Step 3)
+            </button>
+            <button type="button" onclick="goToWizardStep(5)" class="px-5 py-2.5 rounded-full bg-[#1967D2] hover:bg-[#0F2B5B] text-white font-prompt font-bold text-xs sm:text-sm shadow flex items-center gap-2 cursor-pointer">
+              <span>ถัดไป: ข้อ 11 การบริหารจัดการ</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- =====================================================================
+             STEP 5: ข้อ 11 - 14 การบริหารจัดการ ผู้เสนอ ผู้ได้รับจัดสรร และผู้รับผิดชอบ
+             ===================================================================== -->
+        <div id="wizardStepPanel5" class="wizard-panel hidden space-y-5">
+          <div class="flex items-center justify-between border-b border-blue-100 pb-2.5">
+            <h3 class="text-base font-bold text-[#0F2B5B] flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-[#F26522] text-white text-xs flex items-center justify-center font-bold">5</span>
+              ส่วนที่ 5: การบริหารจัดการ ข้อมูลผู้เสนอ ผู้ได้รับจัดสรร และผู้รับผิดชอบโครงการ
+            </h3>
+          </div>
+
+          <!-- ข้อ 11. วิธีการบริหารจัดการหรือการดูแลรักษา -->
+          <div class="p-4 rounded-2xl bg-[#F0F6FF] border border-blue-200 space-y-3">
+            <label class="block text-xs font-bold text-[#0F2B5B]">11. วิธีการบริหารจัดการหรือการดูแลรักษา เมื่อโครงการแล้วเสร็จ เพื่อให้เกิดความยั่งยืนของโครงการ <span class="text-rose-600">*</span></label>
+            <div class="space-y-2.5 text-xs">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                <label class="inline-flex items-center gap-2 font-semibold text-[#0F2B5B] min-w-[290px] cursor-pointer">
+                  <input type="checkbox" id="chkMgmt1" checked class="accent-[#1967D2] w-4 h-4">
+                  <span>มีผู้ดูแลรักษา และรับภาระค่าใช้จ่ายที่เกี่ยวข้อง คือ</span>
+                </label>
+                <input type="text" id="inpMgmt1Detail" placeholder="ระบุหน่วยงาน/คณะกรรมการที่ดูแลรักษา..." class="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg">
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                <label class="inline-flex items-center gap-2 font-semibold text-[#0F2B5B] min-w-[290px] cursor-pointer">
+                  <input type="checkbox" id="chkMgmt2" class="accent-[#1967D2] w-4 h-4">
+                  <span>มีการขยายผล/ต่อยอดโครงการ คือ</span>
+                </label>
+                <input type="text" id="inpMgmt2Detail" placeholder="ระบุแนวทางการขยายผล..." class="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg">
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                <label class="inline-flex items-center gap-2 font-semibold text-[#0F2B5B] min-w-[290px] cursor-pointer">
+                  <input type="checkbox" id="chkMgmt3" class="accent-[#1967D2] w-4 h-4">
+                  <span>อื่นๆ</span>
+                </label>
+                <input type="text" id="inpMgmt3Detail" placeholder="ระบุรายละเอียดเพิ่มเติม..." class="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg">
+              </div>
+            </div>
+          </div>
+
+          <!-- ข้อ 12, 13, 14 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- คอลัมน์ซ้าย: ข้อ 12 และ ข้อ 14 -->
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">12. ชื่อผู้เสนอโครงการ <span class="text-rose-600">*</span></label>
+                <input type="text" id="inpProposerName" required placeholder="ระบุชื่อ-นามสกุล ผู้เสนอโครงการ" class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl">
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">14. ชื่อผู้รับผิดชอบโครงการ <span class="text-rose-600">*</span></label>
+                <input type="text" id="inpResponsiblePerson" required placeholder="ระบุชื่อ-นามสกุล ผู้รับผิดชอบโครงการ" class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-[#0F2B5B] mb-1">เบอร์โทรศัพท์ติดต่อ <span class="text-rose-600">*</span></label>
+                  <input type="text" id="inpResponsiblePhone" required placeholder="08X-XXX-XXXX" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#0F2B5B] mb-1">ชื่อหน่วยงานผู้ได้รับจัดสรร <span class="text-rose-600">*</span></label>
+                  <input type="text" id="inpAllocatedOrg" required placeholder="เช่น เทศบาลตำบล..." class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#0F2B5B] mb-1">ที่อยู่ผู้รับผิดชอบโครงการ / หน่วยงาน <span class="text-rose-600">*</span></label>
+                <textarea id="inpOrgAddress" rows="2" required placeholder="เลขที่ / หมู่ / ตำบล / อำเภอ / จังหวัด / รหัสไปรษณีย์" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl"></textarea>
+              </div>
+            </div>
+
+            <!-- คอลัมน์ขวา: ข้อ 13. ประเภทผู้ได้รับจัดสรร -->
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2">
+              <label class="block text-xs font-bold text-[#0F2B5B]">13. ประเภทผู้ได้รับจัดสรร (ตามแบบ กฟ. 97(3)-03) <span class="text-rose-600">*</span></label>
+              <div class="space-y-2 text-xs">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="inpOrgType" value="หน่วยงานของรัฐ" checked class="accent-[#1967D2]">
+                  <span>หน่วยงานของรัฐ</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="inpOrgType" value="นิติบุคคลที่มีกฎหมายรองรับที่เป็นการรวมกลุ่มกันของประชาชนในชุมชน" class="accent-[#1967D2]">
+                  <span>นิติบุคคลที่มีกฎหมายรองรับที่เป็นการรวมกลุ่มกันของประชาชนในชุมชน</span>
+                </label>
+                <div class="pl-6 space-y-1.5 border-l-2 border-blue-200">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="inpOrgType" value="วิสาหกิจชุมชน" class="accent-[#1967D2]">
+                    <span>วิสาหกิจชุมชน</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="inpOrgType" value="วิสาหกิจเพื่อสังคม" class="accent-[#1967D2]">
+                    <span>วิสาหกิจเพื่อสังคม</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="inpOrgType" value="สหกรณ์" class="accent-[#1967D2]">
+                    <span>สหกรณ์</span>
+                  </label>
+                  <div class="flex items-center gap-2">
+                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="inpOrgType" value="อื่นๆ" class="accent-[#1967D2]">
+                      <span>อื่นๆ</span>
+                    </label>
+                    <input type="text" id="inpOrgTypeOther" placeholder="ระบุ..." class="flex-1 px-2 py-1 bg-white border border-slate-300 rounded text-xs">
+                  </div>
+                </div>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="inpOrgType" value="มูลนิธิ" class="accent-[#1967D2]">
+                  <span>มูลนิธิ</span>
+                </label>
+              </div>
+              <div id="firstTimeBox" class="hidden mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs space-y-1">
+                <label class="inline-flex items-center gap-2 font-bold text-[#0F2B5B] cursor-pointer">
+                  <input type="checkbox" id="chkFirstTime" class="accent-[#F26522] w-4 h-4">
+                  <span>เป็นนิติบุคคลในชุมชนที่ขอรับจัดสรรครั้งแรก</span>
+                </label>
+                <p id="firstTimeWarn" class="text-amber-900">วงเงินไม่เกิน 300,000 บาทต่อหน่วยงาน และต้องเป็นไปตามคุณสมบัติ/หนังสือสั่งการที่กำหนด</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- อีเมลติดต่อ: เก็บแยกจากข้อมูลแบบ กฟ. 97(3)-03 -->
+          <section class="no-print p-4 rounded-2xl bg-orange-50 border border-orange-200 space-y-2">
+            <label for="inpContactEmail" class="block text-sm font-bold text-[#0F2B5B]">
+              อีเมลสำหรับติดต่อกลับ <span class="text-rose-600">*</span>
+            </label>
+            <input id="inpContactEmail" type="email" required autocomplete="email" inputmode="email"
+              placeholder="name@example.com" aria-describedby="contactEmailHelp"
+              class="w-full max-w-xl px-3 py-2 text-sm bg-white border border-orange-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F26522]">
+            <p id="contactEmailHelp" class="text-xs text-slate-600">ใช้สำหรับแจ้งผลการตรวจสอบเอกสารหรือข้อมูลติดต่อเพิ่มเติมจากเจ้าหน้าที่กองทุนฯ</p>
+          </section>
+
+          <div class="pt-4 flex justify-between border-t border-blue-100">
+            <button type="button" onclick="goToWizardStep(4)" class="px-4 py-2.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#0F2B5B] font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-arrow-left"></i> ย้อนกลับ (Step 4)
+            </button>
+            <button type="button" onclick="goToWizardStep(6)" class="px-5 py-2.5 rounded-full bg-[#1967D2] hover:bg-[#0F2B5B] text-white font-prompt font-bold text-xs sm:text-sm shadow flex items-center gap-2 cursor-pointer">
+              <span>ถัดไป: แนบเอกสารเพิ่มเติม</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- =====================================================================
+             STEP 6: แนบเอกสารเพิ่มเติม (16 รายการ)
+             ===================================================================== -->
+        <div id="wizardStepPanel6" class="wizard-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blue-100 pb-2.5">
+            <h3 class="text-base sm:text-lg font-bold text-[#0F2B5B] flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-[#F26522] text-white text-xs flex items-center justify-center font-bold">6</span>
+              ส่วนที่ 6: เอกสารที่จำเป็นต่อการพิจารณา (แนบเอกสารเพิ่มเติม)
+            </h3>
+            <span id="attachmentCountBadge" class="px-3 py-1 rounded-full bg-[#F0F6FF] border border-blue-200 text-xs font-bold text-[#1967D2]">
+              แนบไฟล์แล้ว 0 รายการ (ตรวจสอบครบ 0 / 16 รายการ)
+            </span>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-info text-[#F26522] mt-0.5 text-sm"></i>
+            <div>
+              <strong>คำแนะนำการแนบเอกสาร:</strong> <span class="text-rose-700 font-bold">รายการที่ 1–5 (มีเครื่องหมาย *) บังคับแนบไฟล์</span> • รองรับเฉพาะไฟล์ <span class="font-mono font-bold">.PDF</span> (ขนาดไม่เกิน <span id="maxPdfSizeText">20</span> MB ต่อไฟล์) กรณีรายการใดไม่เกี่ยวข้องกับประเภทโครงการ สามารถเปลี่ยนสถานะเป็น <span class="font-bold">“ไม่เกี่ยวข้อง”</span> ได้
+            </div>
+          </div>
+
+          <!-- ตารางรายการเอกสารแนบทั้ง 16 รายการ -->
+          <div class="border border-blue-200 rounded-2xl overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-[#0F2B5B] text-white font-bold">
+                <tr>
+                  <th class="py-3 px-3 w-12 text-center">ลำดับ</th>
+                  <th class="py-3 px-3">รายการเอกสารประกอบการพิจารณา</th>
+                  <th class="py-3 px-3 w-44 text-center">สถานะเอกสาร</th>
+                  <th class="py-3 px-3 w-72">แนบไฟล์ / จัดการไฟล์</th>
+                </tr>
+              </thead>
+              <tbody id="requiredDocsTableBody" class="divide-y divide-blue-100 bg-white">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pt-4 flex justify-between border-t border-blue-100">
+            <button type="button" onclick="goToWizardStep(5)" class="px-4 py-2.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#0F2B5B] font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-arrow-left"></i> ย้อนกลับ (Step 5)
+            </button>
+            <button type="button" onclick="goToWizardStep(7)" class="px-5 py-2.5 rounded-full bg-[#1967D2] hover:bg-[#0F2B5B] text-white font-prompt font-bold text-xs sm:text-sm shadow flex items-center gap-2 cursor-pointer">
+              <span>ถัดไป: ส่งออก และบันทึกข้อมูลเข้าระบบ</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- =====================================================================
+             STEP 7: ตรวจทาน ส่งออก และยื่นข้อเสนอ
+             ===================================================================== -->
+        <div id="wizardStepPanel7" class="wizard-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blue-100 pb-2.5">
+            <h3 class="text-base font-bold text-[#0F2B5B] flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-[#F26522] text-white text-xs flex items-center justify-center font-bold">7</span>
+              ส่วนที่ 7: ตรวจทานแบบ กฟ. 97(3)-03 ส่งออกเอกสาร และยื่นข้อเสนอ
+            </h3>
+          </div>
+
+          <!-- ผลตรวจความครบถ้วนก่อนยื่น -->
+          <div id="preSubmitCheck" class="no-print"></div>
+
+          <!-- ตัวอย่างเอกสารต้นฉบับ แบบ กฟ. 97(3)-03 (สร้างโดย assets/js/export/form9703.js) -->
+          <div class="bg-slate-200/80 p-3 sm:p-6 rounded-2xl border border-slate-300 overflow-x-auto">
+            <div id="officialForm9703Document" class="bg-white mx-auto shadow-lg border border-slate-300 text-black"
+                 style="width: 210mm; min-height: 297mm; padding: 15mm 18mm; font-family: 'Sarabun', 'TH SarabunPSK', sans-serif; font-size: 13.5px; line-height: 1.45;"></div>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-blue-100 no-print">
+            <button type="button" onclick="goToWizardStep(6)" data-edit-only class="px-4 py-2.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#0F2B5B] font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-arrow-left"></i> ย้อนกลับ (Step 6: แนบเอกสาร)
+            </button>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="exportCurrentFormWord()" class="px-5 py-2.5 rounded-full bg-[#1967D2] hover:bg-[#0F2B5B] text-white font-prompt font-bold text-xs sm:text-sm shadow flex items-center gap-2 transition cursor-pointer">
+                <i class="fa-solid fa-file-word text-base"></i><span>ส่งออกไฟล์ Word (.doc)</span>
+              </button>
+              <button type="button" onclick="printCurrentForm()" class="px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-prompt font-bold text-xs sm:text-sm shadow flex items-center gap-2 transition cursor-pointer">
+                <i class="fa-solid fa-file-pdf text-base"></i><span>ส่งออกไฟล์ PDF</span>
+              </button>
+              <button type="button" id="btnSaveDraft" onclick="saveDraft()" data-edit-only class="px-5 py-3 rounded-full bg-slate-600 hover:bg-slate-700 text-white font-prompt font-bold text-sm shadow flex items-center gap-2 cursor-pointer transition">
+                <i class="fa-solid fa-floppy-disk"></i><span>บันทึกร่าง</span>
+              </button>
+              <button type="submit" id="btnSubmitProject" data-edit-only class="px-6 py-3 rounded-full bg-gradient-to-r from-[#F26522] to-[#E05310] hover:from-[#0F2B5B] hover:to-[#1967D2] text-white font-prompt font-bold text-sm shadow-lg flex items-center gap-2 cursor-pointer transition">
+                <i class="fa-solid fa-paper-plane"></i><span id="btnSubmitLabel">ยืนยันและส่งข้อเสนอ</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       MODAL: กล่องแจ้งผลการบันทึกข้อเสนอสำเร็จ
+       ===================================================================== -->
+  <div id="submitSuccessModal" class="fixed inset-0 z-50 bg-[#0B3873]/60 backdrop-blur-sm hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-blue-100 text-center space-y-4">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto"><i class="fa-solid fa-circle-check"></i></div>
+      <div>
+        <span class="px-3 py-0.5 rounded-full bg-[#F0F6FF] text-[#1967D2] text-[11px] font-bold">บันทึกข้อมูลเข้าระบบสำเร็จ</span>
+        <h3 class="text-lg font-bold text-[#0B3873] mt-2" id="modalSubmittedTitle"></h3>
+        <p class="text-xs text-slate-600 mt-1" id="modalSubmittedDesc"></p>
+        <div class="pt-4 flex flex-wrap items-center justify-center gap-2">
+          <a id="modalGoHome" href="#" class="px-4 py-2 rounded-xl bg-[#0B3873] hover:bg-[#1967D2] text-white text-xs font-bold transition">ไปหน้ารายการโครงการ</a>
+          <button type="button" onclick="startNewForm()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">ยื่นข้อเสนอโครงการใหม่</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="appFooter"></div>
+
+  <script src="assets/js/constants.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/ui-common.js"></script>
+  <script src="assets/js/data-folder.js"></script>
+  <script src="assets/js/vendor/jszip.min.js"></script>
+  <script src="assets/js/export/templates-embedded.js"></script>
+  <script src="assets/js/export/form9703.js"></script>
+  <script src="assets/js/pages/submit.js"></script>
+</body>
+</html>

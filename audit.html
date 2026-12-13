@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>กลั่นกรองโครงการชุมชน (เจ้าหน้าที่เขต สข. 8) | สำนักงาน กกพ. ประจำเขต 8</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/css/erc-theme.css">
+</head>
+<!--
+  หน้า 4: เจ้าหน้าที่เขต สข. 8 — กลั่นกรองลับ 13 กองทุน / Master 24 คอลัมน์
+  ผู้ใช้: region เท่านั้น   สคริปต์: assets/js/pages/audit.js
+  เห็นเฉพาะโครงการที่กองทุน "ส่งข้อมูลให้สำนักงาน กกพ." แล้ว (status = SENT_TO_ERC)
+  ผลพิจารณาเก็บใน project.regionReview (ความลับ ไม่แสดงฝั่งกองทุน/หน่วยงาน)
+-->
+<body class="min-h-screen flex flex-col bg-[#F0F6FF]">
+  <div id="appHeader"></div>
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div id="auditOverview" class="space-y-6"></div>
+    <div id="auditFundPanel" class="hidden"></div>
+    <div id="auditDetailPanel" class="hidden space-y-6"></div>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="assets/js/constants.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/ui-common.js"></script>
+  <script src="assets/js/data-folder.js"></script>
+  <script src="assets/js/project-view.js"></script>
+  <script src="assets/js/checklist9722.js"></script>
+  <script src="assets/js/vendor/jszip.min.js"></script>
+  <script src="assets/js/export/templates-embedded.js"></script>
+  <script src="assets/js/export/master2570.js"></script>
+  <script src="assets/js/pages/audit.js"></script>
+</body>
+</html>
